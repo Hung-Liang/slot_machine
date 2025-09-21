@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slot Machine</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <!-- Left Panel: Slot Machine -->
+      <div class="left-panel">
+        <h1>Slot Machine</h1>
+        <div id="result">Click button to start</div>
+        <button id="randomBtn">Random Pick!</button>
+      </div>
+
+      <!-- Right Panel: Options Management -->
+      <div class="right-panel">
+        <div class="management-section">
+          <h2>Options Management</h2>
+
+          <!-- Add New Option -->
+          <div class="input-group">
+            <input
+              type="text"
+              id="optionInput"
+              placeholder="Enter option name"
+            />
+            <button class="btn btn-add" onclick="addOption()">Add</button>
+            <button class="btn btn-clear" onclick="clearAllOptions()">
+              Clear All
+            </button>
+          </div>
+
+          <!-- CSV Import Section -->
+          <div class="csv-section">
+            <h3>CSV Batch Import</h3>
+            <textarea
+              id="csvInput"
+              class="csv-input"
+              placeholder="Enter comma-separated option names, e.g.: Option1,Option2,Option3,Option4"
+            ></textarea>
+            <div class="help-text">
+              Format: Separate option names with commas, line breaks allowed
+            </div>
+            <div class="input-group" style="margin-top: 10px">
+              <button class="btn btn-import" onclick="importFromCSV()">
+                Import CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Current Options List -->
+          <div class="options-list">
+            <h3>
+              Current Options List (<span id="optionCount">0</span> items)
+            </h3>
+            <div id="optionsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
